@@ -125,7 +125,12 @@ p{margin:0}
 .nav a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;background:var(--brass);transition:right .35s cubic-bezier(.2,.7,.2,1)}
 .nav a:hover::after,.nav a.is-active::after{right:0}
 .nav a.is-active{color:var(--brass)}
-.head-cta{flex:none}
+.head-cta{display:flex;align-items:center;gap:18px;flex:none}
+.head-tel{display:inline-flex;align-items:center;gap:7px;font-weight:600;font-size:14.5px;line-height:1;
+  color:var(--ink);padding:0 2px;border-radius:6px;white-space:nowrap;transition:color .2s}
+.head-tel svg{width:15px;height:15px;color:var(--brass)}
+.head-tel:hover{color:var(--brass)}
+@media (max-width:1080px){.head-tel{display:none}}
 .menu-btn{display:none;width:44px;height:44px;border:1px solid var(--line2);border-radius:50%;background:transparent;cursor:pointer;place-items:center}
 .menu-btn span{display:block;width:17px;height:1.5px;background:var(--ink);position:relative;transition:.3s}
 .menu-btn span::before,.menu-btn span::after{content:"";position:absolute;left:0;width:17px;height:1.5px;background:var(--ink);transition:.3s}
@@ -461,6 +466,29 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--brass);b
   *{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}
   .reveal{opacity:1;transform:none}
 }
+
+/* ---------- booking: naffy ---------- */
+.bk-naffy{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(22px,3vw,44px);align-items:start;
+  border:1px solid rgba(239,230,214,.16);border-radius:16px;padding:clamp(22px,3vw,38px);background:rgba(255,255,255,.035)}
+.bk-naffy-eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#C9A87A;font-weight:600}
+.bk-naffy h3{color:#F7F0E4;font-family:var(--serif);font-weight:500;font-size:clamp(24px,2.7vw,34px);line-height:1.12;margin:10px 0 12px;letter-spacing:-.01em}
+.bk-naffy-lead{color:#BDAE97;font-size:15.5px;max-width:48ch}
+.bk-naffy-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.bk-naffy-hint{color:#9C8E7B;font-size:13px;margin-top:14px;max-width:48ch}
+.bk-steps{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.bk-steps li{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:#D8CBB6;line-height:1.45}
+.bk-steps b{width:24px;height:24px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;font-size:11px;
+  background:rgba(201,168,122,.16);color:#E4D2B4;font-family:var(--sans);font-weight:600}
+.bk-alt{color:#9C8E7B;font-size:13.5px;margin-top:16px}
+.bk-alt a{color:#E4D2B4;text-decoration:underline;text-underline-offset:2px}
+@media(max-width:900px){.bk-naffy{grid-template-columns:1fr;gap:26px}}
+
+.menu-tel{display:flex;align-items:center;justify-content:center;gap:9px;margin-top:14px;padding:14px;
+  border:1px solid var(--line2);border-radius:10px;font-weight:600;font-size:16px;color:var(--ink);text-decoration:none}
+.menu-tel svg{width:17px;height:17px;color:var(--brass)}
+
+.bk-ghost{border:1px solid rgba(239,230,214,.28);color:#EFE6D6;background:transparent}
+.bk-ghost:hover{border-color:#EFE6D6;background:rgba(239,230,214,.06)}
 </style>
 <noscript><style>.reveal{opacity:1 !important;transform:none !important}</style></noscript>
 </head>
@@ -484,6 +512,10 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--brass);b
       <a href="#kontakt">Kontakt</a>
     </nav>
     <div class="head-cta">
+      <a class="head-tel" href="tel:+48794242445" aria-label="Zadzwoń: +48 794 242 445">
+        <svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M16.5 12.7v2.2a1.5 1.5 0 0 1-1.6 1.5 14.8 14.8 0 0 1-6.5-2.3 14.6 14.6 0 0 1-4.5-4.5A14.8 14.8 0 0 1 1.6 3.1 1.5 1.5 0 0 1 3.1 1.5h2.2a1.5 1.5 0 0 1 1.5 1.3c.1.7.3 1.4.5 2.1a1.5 1.5 0 0 1-.3 1.6L6 7.6a12 12 0 0 0 4.5 4.5l1.1-1a1.5 1.5 0 0 1 1.6-.3c.7.2 1.4.4 2.1.5a1.5 1.5 0 0 1 1.2 1.4Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+        <span>+48 794 242 445</span>
+      </a>
       <a class="btn btn--primary btn--sm" href="#rezerwacja">Umów konsultację</a>
     </div>
     <button class="menu-btn" id="menuBtn" aria-label="Otwórz menu" aria-expanded="false"><span></span></button>
@@ -498,6 +530,10 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--brass);b
   <a href="#formularz">Opisz sprawę</a>
   <a href="#kontakt">Kontakt</a>
   <a class="btn btn--primary" href="#rezerwacja">Umów konsultację</a>
+  <a class="menu-tel" href="tel:+48794242445">
+    <svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M16.5 12.7v2.2a1.5 1.5 0 0 1-1.6 1.5 14.8 14.8 0 0 1-6.5-2.3 14.6 14.6 0 0 1-4.5-4.5A14.8 14.8 0 0 1 1.6 3.1 1.5 1.5 0 0 1 3.1 1.5h2.2a1.5 1.5 0 0 1 1.5 1.3c.1.7.3 1.4.5 2.1a1.5 1.5 0 0 1-.3 1.6L6 7.6a12 12 0 0 0 4.5 4.5l1.1-1a1.5 1.5 0 0 1 1.6-.3c.7.2 1.4.4 2.1.5a1.5 1.5 0 0 1 1.2 1.4Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+    +48 794 242 445
+  </a>
 </div>
 
 <main id="main">
@@ -686,105 +722,27 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--brass);b
           <p class="eyebrow reveal">Rezerwacja online</p>
           <h2 class="reveal" style="--d:.05s">Wybierz termin,<br>resztę ustalimy.</h2>
         </div>
-        <p class="lead reveal" style="--d:.1s">Wskaż dzień i godzinę, które Ci pasują. Potwierdzę termin e-mailem w ciągu jednego dnia roboczego — dopiero wtedy jest zarezerwowany.</p>
+        <p class="lead reveal" style="--d:.1s">Termin wybierasz w kalendarzu naffy: widzisz tylko wolne godziny, a rezerwacja i płatność dzieją się od razu. Potwierdzenie przychodzi e-mailem, bez czekania na moją odpowiedź.</p>
       </div>
 
-      <div class="bk-shell reveal">
-        <div class="bk-top">
-          <div class="bk-step is-on" data-step="1"><b>1</b>Konsultacja</div>
-          <span class="bk-sep" aria-hidden="true"></span>
-          <div class="bk-step" data-step="2"><b>2</b>Termin</div>
-          <span class="bk-sep" aria-hidden="true"></span>
-          <div class="bk-step" data-step="3"><b>3</b>Dane</div>
-        </div>
-
-        <div class="bk-grid" id="bkStep1">
-          <div class="bk-left">
-            <p class="bk-label">Konsultacja 60 minut · 400 zł</p>
-            <p class="bk-sub">Online, telefonicznie lub w kancelarii.</p>
-            <p class="bk-label" style="margin-top:22px">Wybierz dzień</p>
-            <div class="cal" id="cal">
-              <div class="cal-top">
-                <span class="cal-title" id="calTitle">—</span>
-                <div class="cal-nav">
-                  <button type="button" id="calPrev" aria-label="Poprzedni miesiąc"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-                  <button type="button" id="calNext" aria-label="Następny miesiąc"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-                </div>
-              </div>
-              <div class="cal-grid" id="calGrid"></div>
-              <p class="cal-foot"><i aria-hidden="true"></i>Dni z wolnymi godzinami. Niedziele i święta — zamknięte.</p>
-            </div>
+      <div class="bk-naffy reveal">
+        <div class="bk-naffy-main">
+          <p class="bk-naffy-eyebrow">Konsultacja · 400 zł · 60 minut</p>
+          <h3>Wybierz wolny termin</h3>
+          <p class="bk-naffy-lead">Kalendarz prowadzi naffy. Widzisz dokładnie te godziny, które mam wolne, a wybrany termin blokuje się od razu — nie ma sytuacji, w której dwie osoby rezerwują tę samą godzinę.</p>
+          <div class="bk-naffy-actions">
+            <a class="btn btn--light" href="https://www.naffy.io/karolina-surma/konsultacja-60min-SFG" target="_blank" rel="noopener">Przejdź do kalendarza</a>
+            <a class="btn bk-ghost" href="tel:+48794242445">Zadzwoń: +48 794 242 445</a>
           </div>
-
-          <div class="bk-right">
-            <p class="bk-label" id="slotsLabel">Godziny</p>
-            <div class="slots" id="slots"><p class="slots-empty">Najpierw wybierz dzień w kalendarzu.</p></div>
-            <div class="bk-sum">
-              <div class="bk-sum-row"><span>Konsultacja</span><span id="sumSvc">Konsultacja 60 min</span></div>
-              <div class="bk-sum-row"><span>Termin</span><span id="sumWhen">—</span></div>
-              <div class="bk-sum-row"><span>Czas trwania</span><span id="sumDur">60 minut</span></div>
-              <div class="bk-sum-total"><span>Do zapłaty</span><b id="sumPrice">400 zł</b></div>
-            </div>
-            <p class="bk-hint"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.2" stroke="currentColor" stroke-width="1.2"/><path d="M8 7.2v4M8 4.9v.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Wybrany termin jest propozycją — potwierdzę go e-mailem w ciągu jednego dnia roboczego.</p>
-            <p class="err" id="bkErr1">Wybierz dzień i godzinę, żeby przejść dalej.</p>
-            <button class="btn btn--primary btn--wide" type="button" id="bkNext" style="margin-top:14px">Dalej — dane kontaktowe</button>
-          </div>
+          <p class="bk-naffy-hint">Online, telefonicznie albo w kancelarii przy ul. Klonowej 27/3. Płatność i potwierdzenie w tym samym kroku.</p>
         </div>
-
-        <div id="bkStep2" hidden>
-          <div class="bk-grid">
-            <div class="bk-left">
-              <p class="bk-label">Twoje dane</p>
-              <form id="bkForm" novalidate>
-                <label class="field"><span>Imię i nazwisko <i>*</i></span><input type="text" name="name" id="bkName" autocomplete="name" required></label>
-                <div class="row2">
-                  <label class="field"><span>E-mail <i>*</i></span><input type="email" name="email" id="bkEmail" autocomplete="email" required></label>
-                  <label class="field"><span>Telefon <i>*</i></span><input type="tel" name="phone" id="bkPhone" autocomplete="tel" required></label>
-                </div>
-                <label class="field" id="bkFormField"><span>Forma spotkania</span>
-                  <select name="format" id="bkFormat">
-                    <option value="Online (Zoom / Google Meet)">Online (Zoom / Google Meet)</option>
-                    <option value="W kancelarii — ul. Klonowa 27/3, Kielce">W kancelarii — Klonowa 27/3, Kielce</option>
-                    <option value="Telefonicznie">Telefonicznie</option>
-                  </select>
-                </label>
-                <label class="field"><span>O czym chcesz porozmawiać? (opcjonalnie)</span><textarea name="note" id="bkNote" placeholder="Dwa, trzy zdania o sprawie — pomogą mi przygotować się do rozmowy."></textarea></label>
-                <label class="consent"><input type="checkbox" id="bkConsent" required><span>Zgadzam się na kontakt w sprawie rezerwacji. Administratorem danych jest Kancelaria Adwokacka Adwokat Karolina Surma. <a href="politykaprywatnosci.html" target="_blank" rel="noopener">Polityka prywatności</a>.</span></label>
-                <p class="err" id="bkErr2">Uzupełnij imię, poprawny e-mail, telefon i zgodę.</p>
-                <button class="btn btn--primary btn--wide" type="submit">Rezerwuję termin</button>
-                <button class="bk-back" type="button" id="bkBack1">← wróć do wyboru terminu</button>
-              </form>
-            </div>
-            <div class="bk-right">
-              <p class="bk-label">Podsumowanie</p>
-              <div class="bk-sum" style="margin-top:0">
-                <div class="bk-sum-row"><span>Konsultacja</span><span id="sumSvc2">—</span></div>
-                <div class="bk-sum-row"><span>Termin</span><span id="sumWhen2">—</span></div>
-                <div class="bk-sum-row"><span>Forma</span><span id="sumFmt">—</span></div>
-                <div class="bk-sum-total"><span>Do zapłaty</span><b id="sumPrice2">—</b></div>
-              </div>
-              <p class="bk-hint"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.8l5.4 2v4.4c0 3-2.2 5.2-5.4 6-3.2-.8-5.4-3-5.4-6V3.8l5.4-2Z" stroke="currentColor" stroke-width="1.2"/><path d="M5.7 8.2l1.6 1.6 3-3.2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>Dane trafiają wyłącznie do kancelarii i służą do obsługi tej rezerwacji.</p>
-              <p class="bk-hint" style="margin-top:10px"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="1.8" y="4.2" width="12.4" height="8" rx="1.6" stroke="currentColor" stroke-width="1.2"/><path d="M1.8 6.6h12.4" stroke="currentColor" stroke-width="1.2"/></svg>Płatność online lub przelewem — szczegóły w potwierdzeniu.</p>
-            </div>
-          </div>
-        </div>
-
-        <div id="bkStep3" hidden>
-          <div class="done">
-            <div class="done-ico"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-            <h3>Rezerwacja przygotowana</h3>
-            <p id="bkDoneIntro">Sprawdź szczegóły i wyślij zgłoszenie e-mailem — potwierdzę termin w ciągu jednego dnia roboczego.</p>
-            <div class="done-box" id="bkDoneBox"></div>
-            <div class="done-actions">
-              <a class="btn btn--primary" id="bkPay" href="#" target="_blank" rel="noopener" hidden>Zapłać online</a>
-              <a class="btn btn--ghost" id="bkMail" href="#">Wyślij e-mailem</a>
-              <button class="btn btn--ghost" type="button" id="bkCopy">Kopiuj szczegóły</button>
-            </div>
-            <p class="mini" id="bkDoneNote"></p>
-            <button class="bk-back" type="button" id="bkAgain">← zmień termin lub dane</button>
-          </div>
-        </div>
+        <ol class="bk-steps">
+          <li><b>1</b><span>Wybierasz dzień i godzinę w kalendarzu naffy</span></li>
+          <li><b>2</b><span>Płacisz online — 400 zł</span></li>
+          <li><b>3</b><span>Dostajesz potwierdzenie i link do rozmowy</span></li>
+        </ol>
       </div>
+      <p class="bk-alt">Wolisz najpierw zapytać? <a href="#formularz">Opisz sprawę w formularzu</a> — odpowiem i podpowiem, co dalej.</p>
     </div>
   </section>
 
@@ -1117,223 +1075,12 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--brass);b
   };
   var SVC = { name:'Konsultacja 60 min', min:60, price:400 };
 
-  /* ---------- booking ---------- */
-  var bk = { date:null, time:null, step:1 };
-  var MONTHS = ['styczeń','luty','marzec','kwiecień','maj','czerwiec','lipiec','sierpień','wrzesień','październik','listopad','grudzień'];
-  var MONTHS_G = ['stycznia','lutego','marca','kwietnia','maja','czerwca','lipca','sierpnia','września','października','listopada','grudnia'];
-  var DOW = ['Pn','Wt','Śr','Cz','Pt','So','Nd'];
-  var DOW_FULL = ['niedziela','poniedziałek','wtorek','środa','czwartek','piątek','sobota'];
-  var today = new Date(); today.setHours(0,0,0,0);
-  var view = { y: today.getFullYear(), m: today.getMonth() };
-
-  function pad(n){ return n < 10 ? '0' + n : '' + n; }
-  function sameDay(a,b){ return a && b && a.getFullYear()===b.getFullYear() && a.getMonth()===b.getMonth() && a.getDate()===b.getDate(); }
-  function maxDate(){ var d = new Date(today); d.setMonth(d.getMonth()+3); return d; }
-
-  function slotsFor(date){
-    var day = date.getDay();
-    if (day === 0) return [];
-    var start, end;
-    if (day === 6){ start = 10*60; end = 14*60; }
-    else { start = 8*60; end = 16*60; }
-    var step = 60;
-    var out = [];
-    var now = new Date();
-    for (var t = start; t + 60 <= end; t += step){
-      if (sameDay(date, today)){
-        var slot = new Date(date); slot.setHours(Math.floor(t/60), t%60, 0, 0);
-        if (slot <= now) continue;
-      }
-      out.push(pad(Math.floor(t/60)) + ':' + pad(t%60));
-    }
-    return out;
-  }
-
-  function renderCal(){
-    var grid = $('#calGrid');
-    $('#calTitle').textContent = MONTHS[view.m] + ' ' + view.y;
-    grid.innerHTML = '';
-    DOW.forEach(function(d){
-      var el = document.createElement('div'); el.className = 'cal-dow'; el.textContent = d; grid.appendChild(el);
-    });
-    var first = new Date(view.y, view.m, 1);
-    var offset = (first.getDay() + 6) % 7;
-    var days = new Date(view.y, view.m + 1, 0).getDate();
-    for (var i=0;i<offset;i++){ var b = document.createElement('div'); b.className='cal-day is-empty'; grid.appendChild(b); }
-    for (var d=1; d<=days; d++){
-      (function(d){
-        var date = new Date(view.y, view.m, d);
-        var btn = document.createElement('button');
-        btn.type = 'button'; btn.className = 'cal-day'; btn.textContent = d;
-        var isPast = date < today;
-        var noSlots = slotsFor(date).length === 0;
-        if (isPast || noSlots) btn.disabled = true;
-        if (sameDay(date, today)) btn.classList.add('is-today');
-        if (bk.date && sameDay(date, bk.date)) btn.classList.add('is-sel');
-        btn.setAttribute('aria-label', DOW_FULL[date.getDay()] + ', ' + d + ' ' + MONTHS_G[view.m] + ' ' + view.y);
-        btn.addEventListener('click', function(){
-          bk.date = date; bk.time = null;
-          renderCal(); renderSlots();
-        });
-        grid.appendChild(btn);
-      })(d);
-    }
-    var prev = $('#calPrev');
-    prev.disabled = (view.y === today.getFullYear() && view.m === today.getMonth());
-    var nd = new Date(view.y, view.m+1, 1);
-    $('#calNext').disabled = nd > maxDate();
-  }
-
-  function renderSlots(){
-    var box = $('#slots');
-    box.innerHTML = '';
-    if (!bk.date){ box.innerHTML = '<p class="slots-empty">Najpierw wybierz dzień w kalendarzu.</p>'; updateSum(); return; }
-    var list = slotsFor(bk.date);
-    if (!list.length){ box.innerHTML = '<p class="slots-empty">Brak wolnych godzin w tym dniu — wybierz inny.</p>'; updateSum(); return; }
-    list.forEach(function(t){
-      var b = document.createElement('button');
-      b.type = 'button'; b.className = 'slot' + (bk.time === t ? ' is-sel' : '');
-      b.textContent = t;
-      b.addEventListener('click', function(){ bk.time = t; renderSlots(); });
-      box.appendChild(b);
-    });
-    updateSum();
-  }
-
-  function fmtDate(d){
-    return DOW_FULL[d.getDay()] + ', ' + d.getDate() + ' ' + MONTHS_G[d.getMonth()] + ' ' + d.getFullYear();
-  }
-
-  function updateSum(){
-    $('#sumSvc').textContent = 'Konsultacja 60 min';
-    $('#sumSvc2').textContent = 'Konsultacja 60 min';
-    $('#sumDur').textContent = '60 minut';
-    $('#sumPrice').textContent = '400 zł';
-    $('#sumPrice2').textContent = '400 zł';
-    $('#sumWhen').textContent = bk.date && bk.time ? fmtDate(bk.date) + ', ' + bk.time : '—';
-    $('#sumWhen2').textContent = bk.date && bk.time ? fmtDate(bk.date) + ', ' + bk.time : '—';
-    $('#sumFmt').textContent = $('#bkFormat') ? $('#bkFormat').value : 'Online';
-    $('#slotsLabel').textContent = bk.date ? 'Godziny — ' + DOW_FULL[bk.date.getDay()] + ' ' + bk.date.getDate() + ' ' + MONTHS_G[bk.date.getMonth()] : 'Godziny';
-  }
-
-  $('#calPrev').addEventListener('click', function(){
-    if (view.m === 0){ view.m = 11; view.y--; } else view.m--;
-    renderCal();
-  });
-  $('#calNext').addEventListener('click', function(){
-    if (view.m === 11){ view.m = 0; view.y++; } else view.m++;
-    renderCal();
-  });
-
-  function showStep(n){
-    bk.step = n;
-    $('#bkStep1').hidden = n !== 1;
-    $('#bkStep2').hidden = n !== 2;
-    $('#bkStep3').hidden = n !== 3;
-    $$('.bk-step').forEach(function(el){
-      var s = +el.getAttribute('data-step');
-      el.classList.toggle('is-on', s === n);
-      el.classList.toggle('is-done', s < n);
-    });
-    if (n === 2) updateSum();
-  }
-
-  $('#bkNext').addEventListener('click', function(){
-    if (!bk.date || !bk.time){ $('#bkErr1').classList.add('is-on'); return; }
-    $('#bkErr1').classList.remove('is-on');
-    showStep(2);
-    $('#bkName').focus({preventScroll:true});
-  });
-  $('#bkBack1').addEventListener('click', function(){ showStep(1); });
-  $('#bkFormat').addEventListener('change', updateSum);
-
-  function validEmail(v){ return /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v); }
-
-  function bookingText(){
-    var fmt = $('#bkFormat').value;
-    return [
-      'REZERWACJA KONSULTACJI',
-      'Rodzaj: Konsultacja 60 min',
-      'Termin: ' + fmtDate(bk.date) + ', godz. ' + bk.time,
-      'Forma: ' + fmt,
-      'Kwota: 400 zł',
-      '',
-      'Imię i nazwisko: ' + $('#bkName').value.trim(),
-      'E-mail: ' + $('#bkEmail').value.trim(),
-      'Telefon: ' + $('#bkPhone').value.trim(),
-      $('#bkNote').value.trim() ? 'Opis sprawy: ' + $('#bkNote').value.trim() : '',
-      '',
-      'Wysłano ze strony prawosfera.com'
-    ].filter(Boolean).join('\n');
-  }
-
-  $('#bkForm').addEventListener('submit', function(ev){
-    ev.preventDefault();
-    var name = $('#bkName').value.trim();
-    var email = $('#bkEmail').value.trim();
-    var phone = $('#bkPhone').value.replace(/[^\d+]/g,'');
-    var ok = name.length > 2 && validEmail(email) && phone.length >= 9 && $('#bkConsent').checked;
-    if (!ok){ $('#bkErr2').classList.add('is-on'); return; }
-    $('#bkErr2').classList.remove('is-on');
-
-    var text = bookingText();
-    var subject = 'Rezerwacja konsultacji — ' + fmtDate(bk.date) + ', ' + bk.time;
-    var mail = 'mailto:' + CONFIG.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(text);
-    $('#bkDoneBox').textContent = text;
-    $('#bkMail').href = mail;
-    $('#bkMail').textContent = CONFIG.formEndpoint ? 'Wyślij ponownie e-mailem' : 'Wyślij e-mailem';
-
-    var pay = $('#bkPay');
-    if (CONFIG.payment60){
-      pay.hidden = false;
-      pay.href = CONFIG.payment60;
-      pay.textContent = 'Zapłać online — 400 zł';
-      $('#bkDoneNote').textContent = 'Płatność online otworzy się w nowej karcie. Po opłaceniu wróć do mnie z potwierdzeniem — termin potwierdzę e-mailem w ciągu jednego dnia roboczego.';
-    } else {
-      pay.hidden = true;
-      $('#bkDoneNote').textContent = 'Płatność: przelewem — dane do przelewu wyślę razem z potwierdzeniem terminu.';
-    }
-
-    if (CONFIG.formEndpoint){
-      fetch(CONFIG.formEndpoint, {
-        method:'POST',
-        headers:{'Content-Type':'application/json','Accept':'application/json'},
-        body: JSON.stringify({type:'booking', service:SVC[bk.svc].name, date:fmtDate(bk.date), time:bk.time, name:name, email:email, phone:$('#bkPhone').value.trim(), format:$('#bkFormat').value, note:$('#bkNote').value.trim()})
-      }).then(function(r){ $('#bkDoneIntro').textContent = r.ok ? 'Zgłoszenie zostało wysłane. Potwierdzę termin e-mailem w ciągu jednego dnia roboczego.' : 'Nie udało się wysłać automatycznie — wyślij zgłoszenie e-mailem poniżej.'; })
-        .catch(function(){ $('#bkDoneIntro').textContent = 'Nie udało się wysłać automatycznie — wyślij zgłoszenie e-mailem poniżej.'; });
-    }
-
-    showStep(3);
-    document.getElementById('rezerwacja').scrollIntoView({behavior:'smooth', block:'start'});
-  });
-
-  $('#bkCopy').addEventListener('click', function(){
-    var t = $('#bkDoneBox').textContent;
-    var btn = this;
-    function ok(){ btn.textContent = 'Skopiowano'; setTimeout(function(){ btn.textContent = 'Kopiuj szczegóły'; }, 1800); }
-    if (navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(t).then(ok, fallback);
-    } else fallback();
-    function fallback(){
-      var ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select();
-      try { document.execCommand('copy'); ok(); } catch(e){}
-      document.body.removeChild(ta);
-    }
-  });
-
-  $('#bkAgain').addEventListener('click', function(){ showStep(1); });
-
-  renderCal(); renderSlots(); updateSum();
-
-  /* ---------- booking deep links from pricing ---------- */
-  function startBooking(){
-    bk.time = null;
-    renderCal(); renderSlots(); updateSum(); showStep(1);
-    $('#bkErr1').classList.remove('is-on');
-    document.getElementById('rezerwacja').scrollIntoView({behavior:'smooth', block:'start'});
-  }
+  /* ---------- rezerwacja: kalendarz naffy ---------- */
   $$('[data-book]').forEach(function(b){
-    b.addEventListener('click', function(){ startBooking(); });
+    b.addEventListener('click', function(ev){
+      ev.preventDefault();
+      document.getElementById('rezerwacja').scrollIntoView({behavior:'smooth', block:'start'});
+    });
   });
 
   /* ---------- case form ---------- */
