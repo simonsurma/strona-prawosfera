@@ -7,6 +7,11 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Prawosfera - System spraw</title>
 <meta name="description" content="System spraw Kancelarii Adwokackiej Adwokat Karolina Surma w Kielcach: sprawy, zadania, kalendarz, statystyki.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="System spraw">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2317130F'/%3E%3Ccircle cx='32' cy='32' r='21' fill='none' stroke='%23FAF7F1' stroke-width='2'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' fill='%23FAF7F1' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E">
 <style>
 /* --- fonty Prawosfery (Fraunces + Inter Tight, wersje zmienne, latin + latin-ext) --- */
@@ -850,6 +855,7 @@ var CLOUD = {
 var LS_KEY = 'prawosfera_sprawy_v1';
 var SESSION_KEY = 'prawosfera_session_v1';
 var LAST_EMAIL_KEY = 'prawosfera_email_v1';
+var PENDING_KEY = 'prawosfera_pending_v1';
 
 /* ---------- słowniki ---------- */
 var STATUSES = ['nowa', 'w toku', 'oczekuje', 'odwołanie', 'zakończona'];
@@ -1030,10 +1036,19 @@ function load(){
   var ld = readLocalDb();
   db = ld || emptyDb();
 }
+function isPending(){
+  try{ return localStorage.getItem(PENDING_KEY) === '1'; }catch(e){ return false; }
+}
+function markPending(v){
+  try{
+    if(v) localStorage.setItem(PENDING_KEY, '1');
+    else localStorage.removeItem(PENDING_KEY);
+  }catch(e){}
+}
 function save(){
   db.cases.forEach(function(c){ if(!c.updatedAt) c.updatedAt = Date.now(); });
   saveLocal();
-  if(cloudEnabled() && session){ setSync('saving'); schedulePush(); }
+  if(cloudEnabled() && session){ markPending(true); setSync('saving'); schedulePush(); }
   else setSync(cloudEnabled() ? 'error' : 'local');
 }
 
@@ -1122,6 +1137,7 @@ async function cloudPush(){
   if(!res.ok) throw new Error('Błąd zapisu (' + res.status + ').');
   var rows = await res.json();
   if(rows && rows[0] && rows[0].updated_at) cloudUpdatedAt = rows[0].updated_at;
+  markPending(false);
   setSync('saved');
 }
 function schedulePush(){
@@ -1176,11 +1192,19 @@ async function boot(){
   }
   if(session && session.access_token){
     try{
-      var row = await cloudPull();
-      if(row){ db = normalizeDb(row.data || {}); cloudUpdatedAt = row.updated_at || null; saveLocal(); }
-      else {
-        var ld = readLocalDb(); db = ld || emptyDb();
-        try{ await cloudPush(); }catch(e){}
+      var ldb = null;
+      if(isPending()) ldb = readLocalDb();
+      if(ldb){
+        /* lokalnie są zmiany, których nie zdążyliśmy zapisać w chmurze - najpierw je wysyłamy */
+        db = ldb;
+        await cloudPush();
+      } else {
+        var row = await cloudPull();
+        if(row){ db = normalizeDb(row.data || {}); cloudUpdatedAt = row.updated_at || null; saveLocal(); }
+        else {
+          var ld = readLocalDb(); db = ld || emptyDb();
+          try{ await cloudPush(); }catch(e){}
+        }
       }
       startUI(); setSync('saved');
     }catch(e){
@@ -1192,7 +1216,7 @@ async function boot(){
   }
 }
 async function syncPull(){
-  if(!cloudEnabled() || !session || pushBusy || pushTimer) return;
+  if(!cloudEnabled() || !session || pushBusy || pushTimer || isPending()) return;
   try{
     var row = await cloudPull();
     if(row && row.updated_at && row.updated_at !== cloudUpdatedAt){
@@ -1214,13 +1238,19 @@ async function onLoginSubmit(e){
   try{
     await loginCloud(email, pass);
     $('#loginPass').value = '';
-    var row = await cloudPull();
-    if(row){ db = normalizeDb(row.data || {}); cloudUpdatedAt = row.updated_at || null; saveLocal(); }
-    else {
-      var ld = readLocalDb(); db = ld || emptyDb();
+    var ldb = isPending() ? readLocalDb() : null;
+    if(ldb){
+      db = ldb;
       try{ await cloudPush(); }catch(ex){}
+    } else {
+      var row = await cloudPull();
+      if(row){ db = normalizeDb(row.data || {}); cloudUpdatedAt = row.updated_at || null; saveLocal(); }
+      else {
+        var ld = readLocalDb(); db = ld || emptyDb();
+        try{ await cloudPush(); }catch(ex){}
+      }
     }
-    startUI(); setSync('saved'); toast('Zalogowano.');
+    startUI(); setSync(isPending() ? 'error' : 'saved'); toast('Zalogowano.');
   }catch(ex){
     if(err){ err.textContent = (ex && ex.message) ? ex.message : 'Nie udało się zalogować.'; err.hidden = false; }
   }finally{
@@ -1228,12 +1258,19 @@ async function onLoginSubmit(e){
   }
 }
 async function doLogout(){
+  if(cloudEnabled() && session && isPending()){
+    try{ await cloudPush(); }
+    catch(e){
+      toast('Najpierw muszę zapisać zmiany w chmurze - sprawdź internet i spróbuj wylogować ponownie.', true);
+      return;
+    }
+  }
   var tok = session && session.access_token;
   if(tok){
     try{ await fetch(CLOUD.url + '/auth/v1/logout', {method:'POST', headers: {'apikey': CLOUD.key, 'Authorization': 'Bearer ' + tok}}); }catch(e){}
   }
   saveSession(null);
-  try{ localStorage.removeItem(LS_KEY); }catch(e){}
+  try{ localStorage.removeItem(LS_KEY); localStorage.removeItem(PENDING_KEY); }catch(e){}
   db = emptyDb();
   initCalState();
   updateLogoutBtn();
